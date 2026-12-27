@@ -72,16 +72,6 @@ A few smaller things:
 
 Compiles to about 1 KB.
 
-## Tested machines
-
-The default timings came from one setup, so results from other machines help everyone. None have been recorded here yet.
-
-| Payload version | OS version | Browser | Mail client | Keyboard layout | `UI_WAIT` | `BROWSER_WAIT` | `MAIL_WAIT` | Result |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | |
-
-To add a row, run it on a machine you own or are allowed to test, note the shortest timings that worked three times in a row, and open a pull request. Rows for failures are just as useful. Leave out company names, real addresses and portal links.
-
 ## Known limits
 
 - **macOS doesn't get the fast start.** A Mac doesn't send the lock-key signal back to the keyboard, so there the payload waits the full three seconds.
