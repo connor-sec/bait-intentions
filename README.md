@@ -13,6 +13,8 @@ Place a few of these around the office. Someone picks one up, plugs it in, and i
 
 > **⚠️ Authorized use only.** Run this only against an organization that has agreed to it in writing, with a defined scope. See [Before you use this](#before-you-use-this).
 
+> **The `inject.bin` in the [releases](https://github.com/connor-sec/bait-intentions/releases) is a sample.** It has the `example.com` placeholder addresses compiled in and types for a US keyboard. You cannot edit it. For a real test, put your own addresses in `payload.txt` and generate your own `inject.bin`, as described in [Setup](#setup).
+
 ## What actually happens
 Someone plugs in the drive. With the default timings it takes about five seconds on Windows and eight on a Mac, plus the time to type the two links:
 
@@ -30,7 +32,8 @@ You need a [USB Rubber Ducky (Mk II)](https://shop.hak5.org/products/usb-rubber-
 1. Open `payload.txt` in PayloadStudio.
 2. Find the line that reads `EXTENSION PASSIVE_WINDOWS_DETECT`, retype it, and accept the autocomplete. This pulls in the official extension body, which is about forty lines that don't belong in version control. **The payload won't work without this step.**
 3. Edit the three things at the top of the file (below).
-4. Hit Generate Payload, drop the resulting `inject.bin` on the root of the MicroSD card.
+4. Check your links with `python check_payload.py`. It catches spaces, bad `%` codes and links that are too long for the Run box. (This needs Python 3. You can skip it if you check them by eye.)
+5. Hit Generate Payload, drop the resulting `inject.bin` on the root of the MicroSD card.
 
 One card does both operating systems. There's no separate Windows build and Mac build — the OS check happens at runtime, inside the one binary.
 
@@ -69,6 +72,16 @@ A few smaller things:
 
 Compiles to about 1 KB.
 
+## Tested machines
+
+The default timings came from one setup, so results from other machines help everyone. None have been recorded here yet.
+
+| Payload version | OS version | Browser | Mail client | Keyboard layout | `UI_WAIT` | `BROWSER_WAIT` | `MAIL_WAIT` | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | |
+
+To add a row, run it on a machine you own or are allowed to test, note the shortest timings that worked three times in a row, and open a pull request. Rows for failures are just as useful. Leave out company names, real addresses and portal links.
+
 ## Known limits
 
 - **macOS doesn't get the fast start.** A Mac doesn't send the lock-key signal back to the keyboard, so there the payload waits the full three seconds.
@@ -84,7 +97,7 @@ Leaving the email unsent may be the better design regardless. Someone reading a 
 
 ## Before you use this
 
-Only run drop tests against an organization that has authorized you to do so, in writing, with a defined scope. Get that sorted before the drives hit the carpet.
+Only run drop tests against an organization that has authorized you to do so, in writing, with a defined scope. Get that sorted before the drives hit the carpet. There is a [one-page authorization and debrief template](docs/authorization-and-debrief.md) to start from.
 
 Give some thought to how the results get used, too. A drop test measures how easy it is for a normal person to be curious at work — it doesn't tell you anything about who's careless. Handing management a list of names is a good way to make sure nobody ever reports the next thing they plug in. Report the rate, not the roster.
 

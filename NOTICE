@@ -2,7 +2,8 @@ Bait Intentions
 Copyright (c) 2026 connor-sec
 
 The MIT License in the accompanying LICENSE file applies to the original work
-in this repository: payload.txt, README.md, and the documentation. It does not
+in this repository: payload.txt, check_payload.py, README.md, and the
+documentation. It does not
 and cannot apply to the third-party components described below.
 
 
