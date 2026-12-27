@@ -13,7 +13,7 @@ Place a few of these around the office. Someone picks one up, plugs it in, and i
 
 > **⚠️ Authorized use only.** Run this only against an organization that has agreed to it in writing, with a defined scope. See [Before you use this](#before-you-use-this).
 
-> **The `inject.bin` in the [releases](https://github.com/connor-sec/bait-intentions/releases) is a sample.** It has the `example.com` placeholder addresses compiled in and types for a US keyboard. You cannot edit it. For a real test, put your own addresses in `payload.txt` and generate your own `inject.bin`, as described in [Setup](#setup).
+> **The `inject.bin` in the [releases](https://github.com/connor-sec/bait-intentions/releases) is a sample.** It has the `example.com` placeholder addresses compiled in and types for a US keyboard. You cannot edit it. Before a real test you will need to make a few small changes to `payload.txt`: your signup link, your helpdesk address and message, and possibly the timings for your computers. Then generate your own `inject.bin`. [Setup](#setup) goes through it.
 
 ## What actually happens
 Someone plugs in the drive. With the default timings it takes about five seconds on Windows and eight on a Mac, plus the time to type the two links:
